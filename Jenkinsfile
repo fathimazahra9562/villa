@@ -35,6 +35,16 @@ pipeline {
                 '''
             }
         }
+
+        stage('Dependency Scan') {
+            steps {
+                sh '''
+                    . jenkins-venv/bin/activate
+                    pip install pip-audit
+                    pip-audit -r requirements.txt
+                '''
+            }
+        }
     }
 }
 
