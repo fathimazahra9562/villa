@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -25,5 +26,15 @@ pipeline {
                 '''
             }
         }
+
+        stage('Bandit SAST Scan') {
+            steps {
+                sh '''
+                    . jenkins-venv/bin/activate
+                    bandit -r . -x ./jenkins-venv,./venv,./.git
+                '''
+            }
+        }
     }
 }
+
