@@ -1,0 +1,11 @@
+.git
+.gitignore
+venv/
+jenkins-venv/
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+.env
+zap-report.html
+zap-final-report.html
