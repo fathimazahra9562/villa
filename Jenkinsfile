@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -44,7 +45,24 @@ pipeline {
                 '''
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+
+                    withSonarQubeEnv('SonarQube') {
+                        sh """
+                            ${scannerHome}/bin/sonar-scanner \
+                            -Dsonar.projectKey=villa \
+                            -Dsonar.projectName=Villa \
+                            -Dsonar.sources=. \
+                            -Dsonar.exclusions=jenkins-venv/**,venv/**,staticfiles/**,media/**,**/__pycache__/**,**/migrations/**
+                        """
+                    }
+                }
+            }
+        }
     }
 }
-
 
