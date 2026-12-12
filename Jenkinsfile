@@ -63,6 +63,18 @@ pipeline {
                 }
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t villa-app:latest .'
+            }
+        }
+
+        stage('Trivy Image Scan') {
+            steps {
+                sh '/usr/bin/trivy image --severity HIGH,CRITICAL villa-app:latest'
+            }
+        }
     }
 }
 
