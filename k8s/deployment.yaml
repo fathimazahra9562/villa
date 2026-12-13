@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: villa-deployment
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: villa
+  template:
+    metadata:
+      labels:
+        app: villa
+    spec:
+      containers:
+        - name: villa
+          image: 309857583009.dkr.ecr.ap-south-1.amazonaws.com/villa-app:latest
+          ports:
+            - containerPort: 8000
+          imagePullPolicy: Always
